@@ -1,0 +1,97 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ownctx/cli/main/schemas/manifest.json",
+  "id": "spec-driven",
+  "version": "0.1.0",
+  "format": "rulesync",
+  "ownctx": ">=0.1.0 <2.0.0",
+  "rulesync": ">=45.0.0",
+  "setup": "setup.md",
+  "modules": {
+    "hooks": {
+      "description": "silent after-edit formatter and linter safe-fix hook",
+      "setup": "setup/hooks.md"
+    },
+    "ci": {
+      "description": "a pipeline when the project has none; advice when it has one",
+      "setup": "setup/ci.md"
+    },
+    "specs": {
+      "description": "living specs per capability, synced before review and verified against code",
+      "setup": "setup/specs.md"
+    },
+    "decisions": {
+      "description": "one-paragraph records of costly, invisible decisions",
+      "setup": "setup/decisions.md"
+    },
+    "worktree": {
+      "description": "isolated Git worktrees for parallel changes across harnesses",
+      "setup": "setup/worktree.md"
+    }
+  },
+  "variables": {
+    "prefix": {
+      "type": "string",
+      "pattern": "^(?=.{1,20}$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "patternMessage": "lowercase letters, digits, and single hyphens, starting with a letter, at most 20 characters",
+      "question": "Context name — the prefix of every rule, skill, and agent",
+      "default": "{% if ownctx.project.name != \"\" %}{{ ownctx.project.name }}{% else %}agent{% endif %}",
+      "description": "The context's prefix: every rule, skill, and agent is named <prefix>-<name>."
+    },
+    "changesFolder": {
+      "type": "folder",
+      "question": "Change folder — where each change's spec and plan go",
+      "default": "changes",
+      "detect": { "paths": ["changes", "docs/changes"] },
+      "description": "The folder of the change folders."
+    },
+    "runFolder": {
+      "type": "folder",
+      "question": "Run folder — where the gate's logs and the handoffs go, ignored by its own .gitignore",
+      "default": ".tmp",
+      "description": "The folder of the runs' output: the gate's logs and the handoffs."
+    },
+    "contextBudget": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$",
+      "patternMessage": "a positive whole number, such as 150",
+      "default": "150",
+      "description": "The limit of always-on lines the context-budget step enforces."
+    },
+    "decisionsFolder": {
+      "type": "folder",
+      "question": "Decisions folder — where the decisions skill writes its records",
+      "default": "docs/decisions",
+      "detect": {
+        "paths": ["docs/adr", "doc/adr", "docs/decisions", "adr", "decisions"],
+        "names": "^(?:adrs?|(?:architecture[ _-]?)?decisions?(?:[ _-]?records?)?|architecture[ _-]?decision[ _-]?records?)$"
+      },
+      "module": "decisions",
+      "description": "The folder of the decision records."
+    },
+    "specsFolder": {
+      "type": "folder",
+      "question": "Specs folder — where the specs skill keeps the living specs",
+      "default": "specs",
+      "detect": {
+        "paths": ["specs", "docs/specs", "spec", "docs/spec"],
+        "names": "^(?:specs|specifications?)$"
+      },
+      "module": "specs",
+      "description": "The folder of the living specs."
+    },
+    "worktreesFolder": {
+      "type": "folder",
+      "question": "Worktrees folder — where linked Git worktrees live, ignored by its own .gitignore",
+      "default": ".worktrees",
+      "detect": { "paths": [".worktrees", "worktrees"] },
+      "module": "worktree",
+      "description": "The folder of the linked Git worktrees."
+    }
+  },
+  "files": [
+    { "source": "skills/{{prefix}}-specs/", "module": "specs" },
+    { "source": "skills/{{prefix}}-decisions/", "module": "decisions" },
+    { "source": "skills/{{prefix}}-worktree/", "module": "worktree" },
+    { "source": "" }
+  ]
+}

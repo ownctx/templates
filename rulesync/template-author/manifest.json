@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ownctx/cli/main/schemas/manifest.json",
+  "id": "template-author",
+  "version": "0.1.0",
+  "format": "rulesync",
+  "scope": "both",
+  "ownctx": ">=0.1.0 <2.0.0",
+  "rulesync": ">=45.0.0",
+  "files": [{ "source": "" }]
+}

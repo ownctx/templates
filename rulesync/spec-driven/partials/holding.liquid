@@ -1,0 +1,3 @@
+{%- comment %}What a change may contradict, as a noun, from which of the decisions and specs modules are
+installed, at least one; `a` is the article before each noun.{% endcomment -%}
+{%- if ownctx.modules contains "decisions" %}{{ a }}record{% if ownctx.modules contains "specs" %} or {{ a }}living spec{% endif %}{% else %}{{ a }}living spec{% endif -%}

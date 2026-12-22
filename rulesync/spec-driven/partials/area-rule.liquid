@@ -1,0 +1,2 @@
+{%- comment %}An area's rule, as the skills name it.{% endcomment -%}
+{%- if ownctx.layout.rulesFolded %}a `# <area>` section of `{{ ownctx.layout.rootFile }}`{% else %}`{{ ownctx.layout.ruleFile | replace_first: "<name>", "<area>" }}`{% endif -%}

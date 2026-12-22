@@ -1,0 +1,84 @@
+{%- comment %}
+Target-specific YAML blocks for a subagent's front matter (`claudecode`, `codexcli`,
+`antigravity-cli`). In `rulesync` mode, all three blocks are emitted unconditionally so `.rulesync/`
+stays harness-invariant across developers and Rulesync strips foreign blocks per target on generate.
+`antigravity-cli` intentionally omits `model:` so spawn-time `Model` selection applies instead of being
+overridden by frontmatter (emitted only when `hasAntigravityTools` is true).
+Arguments: `ownctx`, `tier` ("light" | "strong" | ""), `effort` ("" when unset), `tools` (space-separated
+classes from `read`, `search`, `edit`, `shell`, `web`).
+{% endcomment -%}
+{%- assign emit_claude = false -%}
+{%- assign emit_codex = false -%}
+{%- assign emit_antigravity = false -%}
+{%- if ownctx.mode == "rulesync" -%}
+  {%- assign emit_claude = true -%}
+  {%- assign emit_codex = true -%}
+  {%- assign emit_antigravity = true -%}
+{%- else -%}
+  {%- for harness in ownctx.harnesses -%}
+    {%- case harness.id -%}
+      {%- when "claudecode" -%}{%- assign emit_claude = true -%}
+      {%- when "codexcli" -%}{%- assign emit_codex = true -%}
+      {%- when "antigravity-cli" -%}{%- assign emit_antigravity = true -%}
+    {%- endcase -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if emit_claude -%}
+{%- if tier == "light" or tier == "strong" or effort != "" or tools != "" %}
+claudecode:
+{%- if tier == "light" %}
+  model: haiku
+{%- elsif tier == "strong" %}
+  model: opus
+{%- endif %}
+{%- if effort != "" %}
+  effort: {{ effort }}
+{%- endif %}
+{%- if tools != "" %}
+  tools:
+{%- if tools contains "read" %}
+    - Read
+{%- endif %}
+{%- if tools contains "search" %}
+    - Grep
+    - Glob
+{%- endif %}
+{%- if tools contains "edit" %}
+    - Edit
+    - Write
+{%- endif %}
+{%- if tools contains "shell" %}
+    - Bash
+{%- endif %}
+{%- if tools contains "web" %}
+    - WebSearch
+    - WebFetch
+{%- endif %}
+{%- endif %}
+{%- endif %}
+{%- endif -%}
+{%- if emit_codex and effort != "" %}
+codexcli:
+  model_reasoning_effort: {{ effort }}
+{%- endif %}
+{%- assign hasAntigravityTools = false -%}
+{%- if tools contains "read" or tools contains "edit" or tools contains "shell" or tools contains "web" -%}
+  {%- assign hasAntigravityTools = true -%}
+{%- endif -%}
+{%- if emit_antigravity and hasAntigravityTools %}
+antigravity-cli:
+  tools:
+{%- if tools contains "read" %}
+    - read_file
+{%- endif %}
+{%- if tools contains "edit" %}
+    - edit_file
+    - write_file
+{%- endif %}
+{%- if tools contains "shell" %}
+    - run_command
+{%- endif %}
+{%- if tools contains "web" %}
+    - search_web
+{%- endif %}
+{%- endif -%}

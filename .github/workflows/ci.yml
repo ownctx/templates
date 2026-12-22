@@ -1,0 +1,74 @@
+# Validates official templates and workflow hardening.
+# The `ci` rollup job and `title.yml`'s `title` are the required checks.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # No package.json in this repo: disable setup-node v7's default cache probe.
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Validate official templates with ownctx
+        run: |
+          count=0
+          for manifest in */*/manifest.json; do
+            [ -f "$manifest" ] || continue
+            count=$((count + 1))
+            dir=$(dirname "$manifest")
+            echo "Validating $dir"
+            npx --yes ownctx validate "$dir" --strict
+          done
+          if [ "$count" -eq 0 ]; then
+            echo "No template manifests matched */*/manifest.json"
+            exit 1
+          fi
+  # Workflows' hardening: exact tags recorded in `.github/workflows/actions.lock` (transitive
+  # actions included); run `gh actions-lock` after a `uses:` change.
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
+      - uses: zizmorcore/zizmor-action@v0.9.2
+        with:
+          version: 1.33.1
+          persona: regular
+          advanced-security: false
+          annotations: true
+  # Required check rollup: fails if any needed job failed or was cancelled.
+  ci:
+    name: ci
+    if: always()
+    needs: [validate, zizmor]
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+        run: |
+          echo "a job ci needs failed or was canceled"
+          exit 1

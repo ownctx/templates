@@ -1,0 +1,2 @@
+{%- comment %}A library's rule, as the skills name it.{% endcomment -%}
+{%- if ownctx.layout.rulesFolded %}a `# <library> <major>` section of `{{ ownctx.layout.rootFile }}`{% else %}`{{ ownctx.layout.ruleFile | replace_first: "<name>", "lib-<library>" }}`{% endif -%}
