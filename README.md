@@ -1,46 +1,46 @@
 # ownctx Templates
 
-Official templates for [ownctx](https://github.com/ownctx/cli), organized under `<format>/<id>/` and
-indexed by [ownctx/catalog](https://github.com/ownctx/catalog).
+Official AI coding agent context templates for [`ownctx`](https://github.com/ownctx/cli), organized under
+`<format>/<id>/` and indexed by [`ownctx/catalog`](https://github.com/ownctx/catalog).
 
 ## Official templates
 
-| Template | Format | Scope | Source | Description |
-| --- | --- | --- | --- | --- |
-| [`rulesync/spec-driven`](rulesync/spec-driven/) | `rulesync` | `project` | `gh:ownctx/templates/rulesync/spec-driven` | Spec-driven multi-agent workflow with rules, skills, five subagents, and optional modules (`specs`, `decisions`, `hooks`, `ci`, `worktree`). |
-| [`rulesync/template-author`](rulesync/template-author/) | `rulesync` | `both` | `gh:ownctx/templates/rulesync/template-author` | Skill that extracts an existing repository's agent context into a validated, reusable `ownctx` template. |
+| Template | Scope | What it gives you |
+| --- | --- | --- |
+| [`spec-driven`](rulesync/spec-driven/README.md) | `project` | Structured `/plan` → `/build` → `/ship` workflow that scales ceremony to task size, wires into your repository's own lint and test commands, runs a fresh diff review before shipping, and includes five opt-in modules. |
+| [`template-author`](rulesync/template-author/README.md) | `both` | Temporary helper skill you install with `--gitignored` so your AI coding agent extracts, scrubs, and validates your repository's existing agent setup into a reusable template. |
 
-## Install
+## Quick install
 
-Install any official template by its ID (resolved through [ownctx/catalog](https://github.com/ownctx/catalog)):
+Install any official template by ID (resolved through [`ownctx/catalog`](https://github.com/ownctx/catalog)):
 
 ```sh
 npx ownctx install spec-driven
-npx ownctx install template-author
+npx ownctx install template-author --gitignored --yes
 ```
 
 Or install directly from this repository:
 
 ```sh
 npx ownctx install gh:ownctx/templates/rulesync/spec-driven
+npx ownctx install gh:ownctx/templates/rulesync/template-author --gitignored --yes
 ```
 
-## Validate locally
+## Contributing and documentation
 
-Validate a template directory strictly before opening a pull request:
-
-```sh
-npx ownctx validate rulesync/spec-driven --strict
-npx ownctx validate rulesync/template-author --strict
-```
+- [Contributing guide](CONTRIBUTING.md): template layout, strict validation, pull request conventions, and review rules.
+- [`ownctx/cli` documentation](https://github.com/ownctx/cli/blob/main/docs/README.md) and
+  [Command guide](https://github.com/ownctx/cli/blob/main/docs/commands.md): install, modes, modules, and 3-way upgrades.
+- [Security policy](https://github.com/ownctx/.github/blob/main/SECURITY.md): private vulnerability reporting across all
+  `ownctx` repositories.
 
 ## Repository layout
 
 ```text
-<format>/<id>/                   # Official template source files (manifest.json, files/, etc.)
-.github/CODEOWNERS               # Requires maintainer review for all changes
-.github/dependabot.yml           # Weekly grouped GitHub Actions updates with a 7-day cooldown
-.github/workflows/ci.yml         # Validates official templates and workflow hardening
+<format>/<id>/                   # Official template source files (manifest.json, files/, README.md)
+.github/CODEOWNERS               # Maintainer review required for all changes
+.github/dependabot.yml           # Weekly grouped GitHub Actions updates
+.github/workflows/ci.yml         # Validates every official template strictly and checks workflows
 .github/workflows/title.yml      # Enforces Conventional Commits pull request titles
 .github/workflows/actions.lock   # Locks direct and transitive workflow action commits
 ```
