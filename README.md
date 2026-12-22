@@ -43,12 +43,7 @@ npx ownctx validate rulesync/template-author --strict
 .github/workflows/ci.yml         # Validates official templates and workflow hardening
 .github/workflows/title.yml      # Enforces Conventional Commits pull request titles
 .github/workflows/actions.lock   # Locks direct and transitive workflow action commits
-MAINTAINERS.md                   # Project maintainers and contact details
 ```
-
-## Maintainers
-
-Active maintainers are listed in [MAINTAINERS.md](MAINTAINERS.md).
 
 ## License
 
