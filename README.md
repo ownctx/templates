@@ -8,7 +8,7 @@ Official AI coding agent context templates for [`ownctx`](https://github.com/own
 | Template | Scope | What it gives you |
 | --- | --- | --- |
 | [`spec-driven`](rulesync/spec-driven/README.md) | `project` | Structured `/plan` → `/build` → `/ship` workflow that scales ceremony to task size, wires into your repository's own lint and test commands, runs a fresh diff review before shipping, and includes five opt-in modules. |
-| [`template-author`](rulesync/template-author/README.md) | `both` | Temporary helper skill you install with `--gitignored` so your AI coding agent extracts, scrubs, and validates your repository's existing agent setup into a reusable template. |
+| [`template-author`](rulesync/template-author/README.md) | `both` | Authoring helper skill (install with `--gitignored` or `--scope user`) that guides your AI coding agent to extract, author from scratch, audit, validate, and publish reusable `ownctx` templates. |
 
 ## Quick install
 
