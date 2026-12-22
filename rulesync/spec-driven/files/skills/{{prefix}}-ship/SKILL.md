@@ -95,7 +95,7 @@ remote before pushing or opening a PR/MR.
      stop, update `plan.md` to `Status: shipped` (§ Resume step `archive`) and commit `plan.md` if changed.
 {%- if ownctx.modules contains "ci" %}
    - After pushing, check the request's CI status (for example `gh pr checks` or `glab ci status`) and read
-     any CI failure from the job's `gate-logs` artifact before guessing.
+     any CI failure from the job's folded logs or `gate-logs` artifact before guessing.
 {%- endif %}
 6. **End-of-session report.** Load [report.md](report.md#build-and-ship) and print **one** unified report in chat
    (status `shipped (draft) → <PR URL>` for `change`-lane draft PRs/MRs,

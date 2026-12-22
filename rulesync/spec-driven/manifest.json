@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/ownctx/cli/main/schemas/manifest.json",
   "id": "spec-driven",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "format": "rulesync",
-  "ownctx": ">=0.1.0 <2.0.0",
+  "ownctx": ">=1.0.0 <2.0.0",
   "rulesync": ">=45.0.0",
   "setup": "setup.md",
   "modules": {
@@ -12,7 +12,7 @@
       "setup": "setup/hooks.md"
     },
     "ci": {
-      "description": "a pipeline when the project has none; advice when it has one",
+      "description": "hardened CI workflows (ci.yml / .gitlab-ci.yml) and optional companion checks",
       "setup": "setup/ci.md"
     },
     "specs": {

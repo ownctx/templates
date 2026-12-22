@@ -58,6 +58,11 @@ the gate:
   `*` if missing; falling back to `<OS temp>/{{prefix}}-gate/` when unwritable), print only
   `<step> FAIL (exit N) → <log>` lines for failures, and finish with a summary line
   `gate: <p> passed (<r> replayed), <f> failed, <s> skipped → <log folder>`.
+{%- if ownctx.modules contains "ci" %}
+  In CI, fold failed step logs inline (`::group::<step> log` / `::endgroup::` on GitHub Actions; ANSI
+  collapsible sections on GitLab CI) and, when using a caching task runner, emit step counters (`passed`,
+  `replayed`, `failed`, `skipped`) to `GITHUB_OUTPUT`.
+{%- endif %}
 - Record any pre-existing failing checks as known failures so every gate step starts green on new work.
 
 ## Write the project rule and context targets
@@ -99,7 +104,7 @@ the gate:
     (keep standalone for a fresh session when keeping Foundation lean; delete once done or explicitly skipped).
 {%- endif %}
 {%- if ownctx.modules contains "ci" %}
-  - **CI** (`.ownctx/setup/spec-driven/ci.md`): add a pipeline calling `gate` (or `gate-ship` plus CI-only steps) or align an existing pipeline with it
+  - **CI** (`.ownctx/setup/spec-driven/ci.md`): add a hardened pipeline (`ci.yml` / `.gitlab-ci.yml`) running `gate` (or `gate-ship` plus CI-only steps) with optional companion checks, or align an existing pipeline with it
     (keep standalone for a fresh session when keeping Foundation lean; delete once done or explicitly skipped).
 {%- endif %}
 {%- if ownctx.modules contains "decisions" %}
