@@ -165,7 +165,7 @@ skill, while setup-only modules (`hooks`, `ci`) add zero permanent runtime skill
 | `specs` | Skill + setup | Living capability specs under `specsFolder` (default `specs/`), synced before review, verified on diff, and audited on demand | `<specsFolder>/<capability>/spec.md` and `<specsFolder>/README.md` |
 | `decisions` | Skill + setup | Append-only architecture decision records (MADR) for costly, invisible choices made against real alternatives | `<decisionsFolder>/NNNN-<slug>.md` (detected ADR folder, else `docs/decisions/`) |
 | `hooks` | Setup-only | Silent `PostToolUse` after-edit formatter and linter safe-fix hook in the repository's own language | Project hooks/settings file and after-edit script configured via `.ownctx/setup/spec-driven/hooks.md` |
-| `ci` | Setup-only | CI workflow running `gate` (or `gate-ship` + CI steps) on pull requests and the main branch | `.github/workflows/` or `.gitlab-ci.yml` configured via `.ownctx/setup/spec-driven/ci.md` |
+| `ci` | Setup-only | Hardened CI workflows running `gate` (or `gate-ship` + CI steps) with optional companion checks (`title.yml`, `audit`, `dependabot.yml`) | `.github/workflows/ci.yml` (and optional companions) or `.gitlab-ci.yml` configured via `.ownctx/setup/spec-driven/ci.md` |
 | `worktree` | Skill + setup | Linked Git worktree lifecycle (create, bootstrap, inspect, and remove) for parallel changes across tools | `<worktreesFolder>/` (default `.worktrees/`), self-ignored by its own `.gitignore` |
 
 Toggle any module later with `npx ownctx module add <module>` or `npx ownctx module remove <module>`
